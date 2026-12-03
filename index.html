@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiwokuhle Nkosi | Application Developer</title>
+<meta name="description" content="Portfolio of Phiwokuhle Nkosi, final-year Diploma in ICT: Application Development student at DUT, Durban.">
+<style>
+  :root {
+    --bg: #f1f6f7;
+    --surface: #ffffff;
+    --ink: #10242b;
+    --muted: #4d646c;
+    --line: #cfdde1;
+    --accent: #0b6f78;
+    --accent-ink: #ffffff;
+    --sun: #b9770e;
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1a1f; --surface: #112830; --ink: #e6f0f2; --muted: #9db5bc;
+      --line: #234049; --accent: #4fc3cc; --accent-ink: #062a2e; --sun: #e8a33d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1a1f; --surface: #112830; --ink: #e6f0f2; --muted: #9db5bc;
+    --line: #234049; --accent: #4fc3cc; --accent-ink: #062a2e; --sun: #e8a33d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.6; font-size: 1.0625rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .25rem 0; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { padding: 5rem 0 3.5rem; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 9vw, 5.6rem); line-height: 1; letter-spacing: -.02em; margin: 0 0 1.5rem; }
+  .hero p.lead { font-size: 1.3rem; max-width: 38rem; margin: 0 0 1.75rem; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; font-size: .95rem; margin-bottom: 2rem; }
+  .status::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--sun); flex: none; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .7rem 1.3rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--accent); }
+
+  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--display); font-size: 2rem; margin: 0 0 1.5rem; line-height: 1.15; }
+  .two { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 760px) { .two { grid-template-columns: 2fr 1fr; } }
+  .prose { max-width: 40rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  .facts { margin: 0; padding: 0; list-style: none; border-left: 3px solid var(--accent); padding-left: 1.1rem; display: grid; gap: .9rem; align-content: start; }
+  .facts b { display: block; font-size: .9rem; color: var(--muted); font-weight: 600; }
+
+  .project { display: grid; gap: .35rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .project:first-of-type { padding-top: 0; }
+  .project h3 { margin: 0; font-size: 1.3rem; font-family: var(--display); }
+  .project .meta { color: var(--muted); font-size: .95rem; }
+  .project p { margin: .25rem 0 0; max-width: 40rem; }
+  .tag { display: inline-block; font-size: .85rem; padding: .1rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); margin-right: .35rem; }
+  .tag.live { border-color: var(--sun); color: var(--sun); }
+
+  .skills { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .skills h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .skills ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+
+  .item { display: grid; gap: .1rem; padding: 0 0 1.25rem; }
+  .item h3 { margin: 0; font-size: 1.1rem; }
+  .item .when { color: var(--muted); font-size: .95rem; }
+  .modules { columns: 2 14rem; margin: .75rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+
+  .certs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+  .cert h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .cert p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .cert.featured { border-color: var(--accent); border-width: 2px; }
+  .cert a.dl { display: inline-block; margin-top: .9rem; font-weight: 600; }
+
+  .contact a.big { font-family: var(--display); font-size: clamp(1.4rem, 4.5vw, 2.1rem); word-break: break-word; }
+  .contact ul { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .4rem; }
+
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Phiwokuhle Nkosi</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certificate">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="status">Currently building a Hospital Management System in C#</div>
+      <h1>Phiwokuhle Nkosi</h1>
+      <p class="lead">Final-year ICT: Application Development student in Durban. I build apps in C#, Java and Python, backed by SQL databases.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <!-- Put your CV PDF in the same folder as this file and keep this file name -->
+        <a class="btn ghost" href="Phiwokuhle_Nkosi_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="two">
+        <div class="prose">
+          <p>I’m completing my Diploma in Information and Communication Technology: Application Development at the Durban University of Technology, graduating at the end of 2026.</p>
+          <p>My coursework has me designing and coding full applications, from a library system in Java to a payroll system in C#, and I’ve completed the FNB App Academy. Before tech, I worked in hospitality and exam administration, which taught me to stay accurate and calm under pressure.</p>
+          <p>I’m looking for an internship or graduate role where I can keep building real software and learn from experienced developers.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Based in</b>Durban, KwaZulu-Natal</li>
+          <li><b>Graduating</b>December 2026</li>
+          <li><b>Looking for</b>Internships and graduate programmes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3>Hospital Management System</h3>
+        <div class="meta"><span class="tag live">In progress</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Application Development</span></div>
+        <p>A hospital application covering patient records and system workflow, built as part of my major module.</p>
+        <!-- Add a GitHub link or screenshot here once you have one -->
+      </article>
+
+      <article class="project">
+        <h3>Payroll System</h3>
+        <div class="meta"><span class="tag">C#</span><span class="tag">Visual Studio</span><span class="tag">Application Development</span></div>
+        <p>A payroll application that handles employee and payment records, applying object-oriented design.</p>
+      </article>
+
+      <article class="project">
+        <h3>Library Management System</h3>
+        <div class="meta"><span class="tag">Java</span><span class="tag">Mobile Computing</span></div>
+        <p>A library app for managing books and members, built for my Mobile Computing module.</p>
+      </article>
+
+      <article class="project">
+        <h3>FNB App Academy: Full Stack Development</h3>
+        <div class="meta"><span class="tag">HTML</span><span class="tag">GitHub</span><span class="tag">APIs</span><span class="tag">Completed 24 July 2025</span></div>
+        <p>A 32-credit programme covering app building with HTML, UX design, working with APIs, data management, backend development and building an API, with GitHub collaboration throughout.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul><li>C#</li><li>Java</li><li>Python</li><li>SQL</li><li>HTML</li></ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul><li>Visual Studio</li><li>SQL Server Management Studio</li><li>Git and GitHub</li><li>Microsoft Office</li></ul>
+        </div>
+        <div>
+          <h3>Ways of working</h3>
+          <ul><li>Agile and Scrum</li><li>Systems analysis</li><li>Communication and teamwork</li><li>Problem-solving</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Diploma in ICT: Application Development</h3>
+        <div class="when">Durban University of Technology | Expected December 2026</div>
+        <ul class="modules">
+          <li>IT Logic (Python)</li>
+          <li>Application Development (C#)</li>
+          <li>Mobile Computing (Java)</li>
+          <li>Information Systems (Scrum)</li>
+          <li>Information Management (SQL)</li>
+          <li>Cybersecurity</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>National Senior Certificate (Bachelor’s Pass)</h3>
+        <div class="when">Sarel Cilliers High School | 2020</div>
+      </div>
+    </section>
+
+    <section id="certificate">
+      <h2>Certificates</h2>
+      <div class="certs">
+        <div class="cert featured">
+          <h3>Certificate in Full Stack Development</h3>
+          <p>FNB App Academy 2025, issued by IT Varsity. 32 credits. Awarded 24 July 2025.</p>
+          <a class="dl" href="certificates/fnb-app-academy-full-stack-2025.pdf" download>Download certificate (PDF)</a>
+        </div>
+        <div class="cert">
+          <h3>Introduction to IoT and Digital Transformation</h3>
+          <p>Cisco Networking Academy, offered through Durban University of Technology. Completed 13 May 2023.</p>
+          <a class="dl" href="certificates/cisco-intro-to-iot-2023.pdf" download>Download certificate (PDF)</a>
+        </div>
+        <div class="cert">
+          <h3>Mobile Digital Literacy</h3>
+          <p>NEMISA</p>
+          <!-- Add the certificate to the certificates folder, then add a download link like the ones above -->
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>I’m available for interviews and open to internships and graduate programmes.</p>
+      <a class="big" href="mailto:phiwokuhlenkosi04@gmail.com">phiwokuhlenkosi04@gmail.com</a>
+      <ul>
+        <li><a href="tel:+27680121974">+27 68 012 1974</a></li>
+        <li>Durban, South Africa</li>
+        <!-- Add when ready: <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li> -->
+        <!-- Add when ready: <li><a href="https://github.com/your-username">GitHub</a></li> -->
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Phiwokuhle Nkosi</div>
+</footer>
+
+</body>
+</html>
